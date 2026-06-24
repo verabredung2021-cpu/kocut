@@ -1,0 +1,60 @@
+{
+  "name": "cutback-tray",
+  "version": "1.0.0",
+  "description": "Cutback backend tray launcher",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:all": "electron-builder --win --mac"
+  },
+  "build": {
+    "appId": "com.cutback.clone.tray",
+    "productName": "Cutback",
+    "copyright": "Cutback Clone",
+    "files": [
+      "main.js",
+      "icons/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../services/api",
+        "to": "backend",
+        "filter": ["**/*", "!**/__pycache__/**", "!**/.pytest_cache/**", "!**/node_modules/**"]
+      },
+      {
+        "from": "../CSXS",
+        "to": "extension/CSXS"
+      },
+      {
+        "from": "../apps",
+        "to": "extension/apps",
+        "filter": ["jsx/**", "panel/dist/**"]
+      }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icons/icon.ico",
+      "uninstallerIcon": "icons/icon.ico",
+      "license": "LICENSE",
+      "include": "installer.nsh"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "icon": "icons/icon.icns",
+      "category": "public.app-category.video"
+    },
+    "afterPack": "./scripts/after-pack.js"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

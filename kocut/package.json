@@ -1,0 +1,20 @@
+{
+  "name": "kocut",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/panel"
+  ],
+  "scripts": {
+    "dev": "cd apps/panel && npm run dev",
+    "build": "cd apps/panel && npm run build",
+    "test:backend": "cd services/api && python -m pytest tests/ -v",
+    "test:panel": "cd apps/panel && npm run test",
+    "install:backend": "cd services/api && pip install -r requirements.txt",
+    "start:backend": "cd services/api && python -m uvicorn app.main:app --host 127.0.0.1 --port 7860 --reload",
+    "build:ext": "node scripts/dev-setup.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
