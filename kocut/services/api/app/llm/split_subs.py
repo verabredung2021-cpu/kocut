@@ -37,6 +37,9 @@ def split_into_subtitle_lines(
     segments: [{ start, end, text, words: [{ start, end, word, prob }] }]
     Returns: [{ start, end, text }]
     """
+    if not segments:
+        return []
+
     client = anthropic.Anthropic(api_key=settings.get_anthropic_key())
 
     # Split into chunks of ≤ CHUNK_MAX_SECONDS

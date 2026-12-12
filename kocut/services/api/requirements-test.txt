@@ -1,0 +1,19 @@
+# Minimal dependency set for the backend test suite (CI and local checks).
+#
+# The ML stack (torch, faster-whisper, pyannote.audio, rembg, tensorflow) is intentionally
+# NOT installed here: the tests mock every model call, and pulling multi-gigabyte wheels
+# into CI only makes the job slow and flaky. Install requirements.txt for real transcription.
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-multipart>=0.0.9
+websockets>=12.0
+httpx>=0.27.0
+anthropic>=0.30.0
+numpy>=1.26.0
+keyring>=25.0.0
+
+# Test tooling
+pytest>=8.2.0
+pytest-asyncio>=0.23.0

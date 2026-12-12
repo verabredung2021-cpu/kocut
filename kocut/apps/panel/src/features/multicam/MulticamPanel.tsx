@@ -299,8 +299,6 @@ export default function MulticamPanel({ sequence }: Props) {
 
 // ── Diarization bar ────────────────────────────────────────────────────────────
 
-const SPEAKER_COLORS = ['#0078d4', '#2bc253', '#f5a623', '#e84040', '#a78bfa', '#34d399']
-
 function DiarizationBar({ segments, speakers }: { segments: SpeakerSegment[]; speakers: string[] }) {
   const duration = segments.length ? segments[segments.length - 1].end : 1
   return (

@@ -9,8 +9,6 @@ import logging
 import os
 from functools import lru_cache
 
-import torch
-
 from ..config import settings
 
 logger = logging.getLogger("cutback.vad")
@@ -18,6 +16,10 @@ logger = logging.getLogger("cutback.vad")
 
 @lru_cache(maxsize=1)
 def _load_silero_model():
+    # Imported lazily so that importing this module (and the API routes that
+    # depend on it) does not require a full PyTorch install.
+    import torch
+
     model, utils = torch.hub.load(
         repo_or_dir="snakers4/silero-vad",
         model="silero_vad",

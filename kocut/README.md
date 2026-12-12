@@ -1,10 +1,12 @@
 # KoCut v1.0.0 MVP
 
-KoCut is a Premiere Pro CEP extension for transcript-based editing, built for Korean video production workflows.
+KoCut is a Premiere Pro CEP extension for transcript-based editing, built for Korean video
+production workflows. This folder holds the extension and its local backend.
 
-## Current MVP status
+> The project overview, architecture, requirements and troubleshooting live in the
+> [repository README](../README.md). This file is the short, app-level quick start.
 
-This v1.0.0 MVP focuses on the first successful pipeline:
+## What this MVP does
 
 1. Load the KoCut panel inside Premiere Pro.
 2. Detect the active Premiere sequence.
@@ -19,13 +21,14 @@ This v1.0.0 MVP focuses on the first successful pipeline:
 - KoCut direct mode does **not** use Adobe Media Encoder or `.epr` WAV export for transcription.
 - GPU mode requires a working CUDA 12 runtime with cuBLAS/cuDNN available to CTranslate2/faster-whisper.
 - CPU mode works but can be slow on long clips.
-- Ripple delete, captions, silence removal, multicam, highlights, nested sequences, retimed clips, audio effects, and transitions are still experimental.
+- Ripple delete, captions, silence removal, multicam, highlights, nested sequences, retimed clips,
+  audio effects, and transitions are still experimental.
 
 ## Quick start on Windows
 
-```powershell
-cd C:\path	o\kocut
+Run these commands from this `kocut/` folder (the one containing `CSXS/` and `package.json`).
 
+```powershell
 cd apps\panel
 npm install
 npm run build
@@ -33,7 +36,7 @@ npm run build
 cd ..\..
 node scripts\dev-setup.js
 
-cd servicespi
+cd services\api
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 7860 --reload
 ```
@@ -44,6 +47,19 @@ Then restart Premiere Pro and open:
 Window > Extensions > KoCut
 ```
 
+## Tests
+
+```powershell
+# Backend (from this folder; no GPU or model downloads needed)
+python -m pip install -r services\api\requirements-test.txt
+python -m pytest
+
+# Panel
+cd apps\panel
+npm test
+npm run build
+```
+
 ## CPU fallback
 
 ```powershell
@@ -52,7 +68,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start_kocut_api_cpu.ps1
 
 ## GPU helper scripts
 
-See `scripts/setup_kocut_gpu_cuda12_windows.ps1`, `scripts/start_kocut_api_gpu.ps1`, and `scripts/diagnose_kocut_gpu_runtime.ps1`.
+See `scripts/setup_kocut_gpu_cuda12_windows.ps1`, `scripts/start_kocut_api_gpu.ps1`, and
+`scripts/diagnose_kocut_gpu_runtime.ps1`.
 
 ## Release roadmap
 

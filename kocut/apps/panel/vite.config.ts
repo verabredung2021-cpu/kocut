@@ -22,6 +22,7 @@ export default defineConfig({
     },
   },
   server: {
+    host: '127.0.0.1',
     // Dev proxy to Python backend
     proxy: {
       '/api': {

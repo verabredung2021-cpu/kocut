@@ -24,7 +24,7 @@ describe('jsx-bridge', () => {
     it('getAudioOutputDir returns mock path', async () => {
       const { invoke } = await import('./jsx-bridge')
       const result = await invoke<string>('getAudioOutputDir')
-      expect(result).toBe('/tmp/cutback/audio')
+      expect(result).toBe('C:/Users/mock/AppData/Roaming/KoCut/tmp')
     })
 
     it('getSequenceInfo returns mock sequence', async () => {
@@ -69,7 +69,7 @@ describe('jsx-bridge', () => {
 
       vi.resetModules()
       const { invoke } = await import('./jsx-bridge')
-      await expect(invoke('badFunction')).rejects.toThrow('ExtendScript error')
+      await expect(invoke('badFunction')).rejects.toThrow('ExtendScript failed in badFunction')
     })
 
     it('rejects when result contains error field', async () => {

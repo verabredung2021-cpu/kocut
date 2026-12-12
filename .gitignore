@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Node
+node_modules/
+apps/panel/dist/
+.pnpm-store/
+
+# KoCut runtime data
+.kocut/
+models/
+*.kocut.wav
+*.log
+logs/
+
+# Model weights
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets
+.env
+.env.*
+!.env.example
